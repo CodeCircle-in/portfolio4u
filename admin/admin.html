@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Admin - Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-mono">
+
+  <!-- TOP BAR -->
+  <header class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-gray-200 z-50 flex items-center justify-between px-8">
+    <h1 class="text-lg font-bold text-gray-900">Portfolio CMS</h1>
+    <div class="flex items-center gap-4">
+      <span id="user-email" class="text-sm text-gray-500"></span>
+      <button id="logoutBtn" class="text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-4 py-2 rounded-lg transition-colors">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-16 left-0 bottom-0 w-56 bg-white border-r border-gray-200 z-40 flex flex-col">
+    <nav class="flex-1 p-4 space-y-1">
+      <a href="#profile"        class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">👤 Profile</a>
+      <a href="#about"          class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">📝 About</a>
+      <a href="#skills"         class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">🛠 Skills</a>
+      <a href="#projects"       class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">🚀 Projects</a>
+      <a href="#experience"     class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">💼 Experience</a>
+      <a href="#certifications" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">🏆 Certifications</a>
+      <a href="#education"      class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">🎓 Education</a>
+      <a href="#contact"        class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">📬 Contact</a>
+      <a href="#theme"          class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors">🎨 Theme</a>
+    </nav>
+    <div class="p-4 border-t border-gray-200">
+      <button id="saveAllBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2.5 rounded-lg transition-colors">
+        Save All
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="ml-56 mt-16 p-8 space-y-8">
+
+    <!-- PROFILE -->
+    <section id="profile" class="bg-white rounded-2xl border border-gray-200 p-6">
+      <h2 class="text-base font-semibold text-gray-900 mb-5">Profile</h2>
+      <div class="space-y-3">
+        <input id="profileName"  type="text"  placeholder="Full Name"           class="input" />
+        <input id="profileTitle" type="text"  placeholder="Professional Title"  class="input" />
+        <textarea id="profileBio" rows="3"    placeholder="Short Bio"           class="input resize-none"></textarea>
+        <div class="flex items-center gap-4">
+          <input id="profileImageFile" type="file" accept="image/*" class="text-sm text-gray-500" />
+          <img id="profilePreview" class="w-16 h-16 rounded-full object-cover border-2 border-blue-500 hidden" />
+        </div>
+        <button id="saveProfile" class="btn-primary">Save Profile</button>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="bg-white rounded-2xl border border-gray-200 p-6">
+      <h2 class="text-base font-semibold text-gray-900 mb-5">About</h2>
+      <textarea id="aboutInput" rows="5" placeholder="Write your About section..." class="input resize-none"></textarea>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="bg-white rounded-2xl border border-gray-200 p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-base font-semibold text-gray-900">Skills</h2>
+        <button onclick="addSkillField()" class="btn-secondary">+ Add Skill</button>
+      </div>
+      <div id="skillsContainer" class="space-y-2"></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="bg-white rounded-2xl border border-gray-200 p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-base font-semibold text-gray-900">Projects</h2>
+        <button onclick="addProjectField()" class="btn-secondary">+ Add Project</button>
+      </div>
+      <div id="projectsContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="bg-white rounded-2xl border border-gray-200 p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-base font-semibold text-gray-900">Experience</h2>
+        <button onclick="addExperienceField()" class="btn-secondary">+ Add Experience</button>
+      </div>
+      <div id="experienceContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="bg-white rounded-2xl border border-gray-200 p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-base font-semibold text-gray-900">Certifications</h2>
+        <button onclick="addCertificationField()" class="btn-secondary">+ Add Certification</button>
+      </div>
+      <div id="certificationsContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="bg-white rounded-2xl border border-gray-200 p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-base font-semibold text-gray-900">Education</h2>
+        <button onclick="addEducationField()" class="btn-secondary">+ Add Education</button>
+      </div>
+      <div id="educationContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="bg-white rounded-2xl border border-gray-200 p-6">
+      <h2 class="text-base font-semibold text-gray-900 mb-5">Contact & Social Links</h2>
+      <div class="space-y-3">
+        <input type="email" id="contactEmail" placeholder="Email"  class="input" />
+        <input type="text"  id="contactPhone" placeholder="Phone"  class="input" />
+        <div class="flex items-center justify-between mt-4 mb-2">
+          <span class="text-sm font-medium text-gray-700">Social Links</span>
+          <button onclick="addLinkField()" class="btn-secondary">+ Add Link</button>
+        </div>
+        <div id="linksContainer" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- THEME -->
+    <section id="theme" class="bg-white rounded-2xl border border-gray-200 p-6">
+      <h2 class="text-base font-semibold text-gray-900 mb-5">Theme & Accent Color</h2>
+
+      <!-- Accent color -->
+      <div class="flex items-center gap-4 mb-6">
+        <label class="text-sm text-gray-600">Accent Color</label>
+        <input type="color" id="accentColor" value="#1d4ed8" class="w-10 h-10 rounded cursor-pointer border border-gray-200" />
+        <span id="accentHex" class="text-sm text-gray-500">#1d4ed8</span>
+      </div>
+
+      <!-- Theme cards -->
+      <div class="flex gap-4 flex-wrap">
+        <div onclick="selectTheme('default')" id="theme-default"
+          class="theme-card cursor-pointer border-2 border-blue-500 rounded-xl p-4 w-36 text-center text-sm font-medium transition-all">
+          🎨 Default
+        </div>
+        <div onclick="selectTheme('perspective')" id="theme-perspective"
+          class="theme-card cursor-pointer border-2 border-gray-200 rounded-xl p-4 w-36 text-center text-sm font-medium transition-all hover:border-gray-400">
+          🌐 Perspective
+        </div>
+      </div>
+
+      <button id="saveTheme" class="btn-primary mt-6">Save Theme</button>
+    </section>
+
+  </main>
+
+  <style>
+    .input {
+      width: 100%;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      display: block;
+    }
+    .input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: #e5e7eb; }
+    .card-input {
+      width: 100%;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-family: 'IBM Plex Mono', monospace;
+      outline: none;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .card-input:focus { border-color: #3b82f6; }
+    .remove-btn {
+      font-size: 12px;
+      color: #ef4444;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .remove-btn:hover { background: #fee2e2; }
+  </style>
+
+  <script type="module" src="./js/auth.js"></script>
+  <script type="module" src="./js/dashboard.js"></script>
+
+</body>
+</html>
